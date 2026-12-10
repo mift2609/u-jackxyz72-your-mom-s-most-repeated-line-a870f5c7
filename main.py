@@ -1,20 +1,21 @@
-#!/usr/bin/env python3
-"""Your Mom's Most Repeated Line: writes one line to entry.txt."""
+# Entry: telepon kedua ibu, isinya selalu pengingat makan.
 import os
 
 ENTRY = (
-    "Wis mangan durung? Nek durung, sega nang magic com, lawuhe nang meja, "
-    "aja lali lawang dikunci nek metu!"
+    "Kalau telepon ditutup, ibu langsung nelpon lagi cuma buat bilang: "
+    "'Tadi ibu lupa, jangan lupa makan, nasinya sudah ibu taruh di magicom, "
+    "jangan cuma kopi.'"
 )
+LIMIT = 200
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 200 and "\n" not in ENTRY
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
+def main():
+    assert len(ENTRY) <= LIMIT, f"entry too long: {len(ENTRY)} > {LIMIT}"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(ENTRY + "\n")
     os.chmod(path, 0o644)
 
 
